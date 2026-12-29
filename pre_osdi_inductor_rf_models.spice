@@ -1,0 +1,114 @@
+* Load inductor OSDI model
+.control
+    pre_osdi osdi/inductor_rf.osdi
+.endc
+
+.model lqw18an_10n inductor_rf (
++ l=1.030E-08
++ rdc=1.100E-01
++ srf=5.910E+09
++ rp=1.314E+01
++ k_skin=1.669E-05
++ alpha_skin=5.345E-02
++ ratio_skin=2.400E+00
++ )
+
+.model lqw18an_15n inductor_rf (
++ l=1.557E-08
++ rdc=1.300E-01
++ srf=4.892E+09
++ rp=1.574E+01
++ k_skin=2.437E-05
++ alpha_skin=5.618E-02
++ ratio_skin=2.400E+00
++ )
+
+.model lqw18an_22n inductor_rf (
++ l=2.278E-08
++ rdc=1.700E-01
++ srf=4.429E+09
++ rp=2.081E+01
++ k_skin=3.155E-05
++ alpha_skin=7.064E-02
++ ratio_skin=2.700E+00
++ )
+
+.model lqw18an_33n inductor_rf (
++ l=3.452E-08
++ rdc=2.300E-01
++ srf=3.189E+09
++ rp=1.444E+01
++ k_skin=4.886E-05
++ alpha_skin=6.992E-02
++ ratio_skin=2.800E+00
++ )
+
+.model lqw18an_47n inductor_rf (
++ l=5.008E-08
++ rdc=2.900E-01
++ srf=2.774E+09
++ rp=1.549E+01
++ k_skin=7.057E-05
++ alpha_skin=7.952E-02
++ ratio_skin=3.000E+00
++ )
+
+.model lqw18an_68n inductor_rf (
++ l=7.093E-08
++ rdc=3.800E-01
++ srf=2.487E+09
++ rp=1.648E+01
++ k_skin=1.030E-04
++ alpha_skin=7.159E-02
++ ratio_skin=2.600E+00
++ )
+
+.model lqw18an_100n inductor_rf (
++ l=1.027E-07
++ rdc=6.800E-01
++ srf=2.185E+09
++ rp=2.407E+01
++ k_skin=1.693E-04
++ alpha_skin=5.792E-02
++ ratio_skin=2.200E+00
++ )
+
+.model lqw18an_150n inductor_rf (
++ l=1.522E-07
++ rdc=1.500E+00
++ srf=1.809E+09
++ rp=2.129E+01
++ k_skin=3.054E-04
++ alpha_skin=3.974E-02
++ ratio_skin=1.800E+00
++ )
+
+.model lqw18an_220n inductor_rf (
++ l=2.240E-07
++ rdc=2.500E+00
++ srf=1.498E+09
++ rp=1.932E+01
++ k_skin=5.702E-04
++ alpha_skin=3.324E-02
++ ratio_skin=1.500E+00
++ )
+
+.model lqw18an_330n inductor_rf (
++ l=3.325E-07
++ rdc=5.500E+00
++ srf=1.167E+09
++ rp=1.626E+01
++ k_skin=6.187E-04
++ alpha_skin=1.996E-02
++ ratio_skin=1.500E+00
++ )
+
+.model lqw18an_470n inductor_rf (
++ l=4.690E-07
++ rdc=7.000E+00
++ srf=9.970E+08
++ rp=1.873E+01
++ k_skin=8.411E-04
++ alpha_skin=2.054E-02
++ ratio_skin=1.500E+00
++ )

@@ -1,0 +1,3 @@
+# Language detection
+*.va    linguist-language=Verilog
+*.spice linguist-language=SPICE

@@ -1,0 +1,19 @@
+Simulation of Inductance, Q-Factor, and Impedance for an RF Inductor in the LQW18AN Series
+
+.include '../pre_osdi_inductor_rf_models.spice'
+
+N1  n01 0   0   lqw18an_100n
+V1  n01 0       dc 0 ac 1
+
+.control
+    ac dec 1000 10MEG 3G
+
+    let z = -v(n01)/i(V1)
+    let q = imag(z)/real(z)
+    let inductance = imag(z)/(2*pi*frequency)
+
+    plot abs(z) xlog ylog
+    plot abs(q) xlog ylimit 0 100
+    plot inductance xlog ylimit 0 500n
+.endc
+.end

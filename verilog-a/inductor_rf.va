@@ -1,0 +1,107 @@
+`include "constants.h"
+`include "discipline.h"
+
+`define ATTR(txt)
+`define INSTANCE_PARAM (* type="instance" *) parameter
+
+module inductor_rf (p1, p2, gnd);
+
+    inout      p1, p2, gnd;
+    electrical p1, p2, gnd;
+    electrical n1, n2, n3, n4, n5, n6, n7, n8, n9;
+
+    branch (n1, n2)  br_lmain;
+    branch (n2, n3)  br_rdc;
+    branch (n1, n9)  br_cp;
+    branch (n9, n8)  br_rp;
+    branch (n3, n4)  br_r0;
+    branch (n4, n5)  br_r1;
+    branch (n5, n6)  br_r2;
+    branch (n6, n7)  br_r3;
+    branch (n7, n8)  br_r4;
+    branch (n3, n4)  br_l0;
+    branch (n4, n5)  br_l1;
+    branch (n5, n6)  br_l2;
+    branch (n6, n7)  br_l3;
+    branch (n7, n8)  br_l4;
+    branch (n1, gnd) br_cpad1;
+    branch (n8, gnd) br_cpad2;
+    branch (p1, n1)  br_lwire1;
+    branch (p2, n8)  br_lwire2;
+
+    `INSTANCE_PARAM real l          = 100.0e-9 from (0:inf) `ATTR(info="Nominal inductance" unit="H");
+    `INSTANCE_PARAM real rdc        = 0.5      from [0:inf) `ATTR(info="DC series resistance" unit="Ohm");
+    `INSTANCE_PARAM real srf        = 2.0e9    from (0:inf) `ATTR(info="Self-resonant frequency" unit="Hz");
+    `INSTANCE_PARAM real rp         = 25.0     from [0:inf) `ATTR(info="Parasitic capacitance series resistance" unit="Ohm");
+    `INSTANCE_PARAM real k_skin     = 1.0e-4   from (0:inf) `ATTR(info="Skin effect coefficient" unit="Ohm/√Hz");
+    `INSTANCE_PARAM real alpha_skin = 0.1      from (0:1]   `ATTR(info="Skin effect inductance ratio");
+    `INSTANCE_PARAM real ratio_skin = 4.0      from (1:inf) `ATTR(info="Skin effect cutoff frequency ratio");
+    `INSTANCE_PARAM real cpad1      = 0.0      from [0:inf) `ATTR(info="Parasitic capacitance from pad 1 to ground" unit="F");
+    `INSTANCE_PARAM real cpad2      = 0.0      from [0:inf) `ATTR(info="Parasitic capacitance from pad 2 to ground" unit="F");
+    `INSTANCE_PARAM real lwire1     = 0.0      from [0:inf) `ATTR(info="Parasitic inductance of interconnect 1" unit="H");
+    `INSTANCE_PARAM real lwire2     = 0.0      from [0:inf) `ATTR(info="Parasitic inductance of interconnect 2" unit="H");
+
+    real omega_srf, cp;
+    real a, a_2, a_3, a_4;
+    real b, b_2, b_3, b_4;
+    real lmain, lskin_total;
+    real lskin_0, lskin_1, lskin_2, lskin_3, lskin_4;
+    real rskin_0, rskin_1, rskin_2, rskin_3, rskin_4;
+
+    analog begin
+
+        omega_srf = 2.0 * `M_PI * srf;
+        cp = 1.0 / pow(omega_srf, 2.0) / l;
+
+        lmain = (1.0 - alpha_skin) * l;
+        lskin_total = alpha_skin * l;
+
+        a = sqrt(ratio_skin);
+        a_2 = pow(a, 2.0);
+        a_3 = pow(a, 3.0);
+        a_4 = pow(a, 4.0);
+
+        b = 1.0 / a;
+        b_2 = pow(b, 2.0);
+        b_3 = pow(b, 3.0);
+        b_4 = pow(b, 4.0);
+
+        lskin_0 = lskin_total / (1.0 + b + b_2 + b_3 + b_4);
+        lskin_1 = lskin_0 * b;
+        lskin_2 = lskin_0 * b_2;
+        lskin_3 = lskin_0 * b_3;
+        lskin_4 = lskin_0 * b_4;
+
+        rskin_0 = pow(k_skin, 2.0) / (2 * `M_PI * lskin_0) * pow(a - 1.0, 2.0);
+        rskin_1 = rskin_0 * a;
+        rskin_2 = rskin_0 * a_2;
+        rskin_3 = rskin_0 * a_3;
+        rskin_4 = rskin_0 * a_4;
+
+        // Intrinsic inductor model
+        V(br_lmain) <+ lmain * ddt(I(br_lmain));
+        V(br_rdc)   <+ rdc * I(br_rdc);
+        I(br_cp)    <+ cp * ddt(V(br_cp));
+        V(br_rp)    <+ rp * I(br_rp);
+
+        // Skin effect LR network
+        V(br_r0)    <+ rskin_0 * I(br_r0);
+        V(br_r1)    <+ rskin_1 * I(br_r1);
+        V(br_r2)    <+ rskin_2 * I(br_r2);
+        V(br_r3)    <+ rskin_3 * I(br_r3);
+        V(br_r4)    <+ rskin_4 * I(br_r4);
+        V(br_l0)    <+ lskin_0 * ddt(I(br_l0));
+        V(br_l1)    <+ lskin_1 * ddt(I(br_l1));
+        V(br_l2)    <+ lskin_2 * ddt(I(br_l2));
+        V(br_l3)    <+ lskin_3 * ddt(I(br_l3));
+        V(br_l4)    <+ lskin_4 * ddt(I(br_l4));
+
+        // Mounting parasitics
+        I(br_cpad1)  <+ cpad1 * ddt(V(br_cpad1));
+        I(br_cpad2)  <+ cpad2 * ddt(V(br_cpad2));
+        V(br_lwire1) <+ lwire1 * ddt(I(br_lwire1));
+        V(br_lwire2) <+ lwire2 * ddt(I(br_lwire2));
+
+    end
+
+endmodule
