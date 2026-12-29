@@ -2,8 +2,10 @@ Increased series resistance due to skin effect
 
 .include '../pre_osdi_inductor_rf_models.spice'
 
-N1  n01 0   0   IND1 rp=1G
+N1  n01 0   0   IND1
 V1  n01 0       dc 0 ac 1
+
+.model IND1 inductor_rf ( rp=1G )
 
 .control
     ac dec 1000 100K 3G
