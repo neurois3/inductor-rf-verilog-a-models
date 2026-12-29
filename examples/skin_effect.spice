@@ -5,7 +5,9 @@ Increased series resistance due to skin effect
 N1  n01 0   0   IND1
 V1  n01 0       dc 0 ac 1
 
-.model IND1 inductor_rf ( rp=1G )
+.model IND1 inductor_rf (
++ rdc=0.3 rp=1G
++ )
 
 .control
     ac dec 1000 100K 3G
