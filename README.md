@@ -210,13 +210,15 @@ N1 p1 p2 0 custom_inductor
 
 ## Examples
 
-The `examples` directory contains a simulation example for the frequency characteristics of an RF inductor.
+The `examples` directory contains simulation examples demonstrating the frequency-dependent characteristics of RF inductors.
 
-### Frequency Characteristics
+- [`lqw18an_test.spice`](examples/lqw18an_test.spice)
 
-Inductance, Q factor magnitude, and impedance magnitude of a 100 nH inductor in the LQW18AN series, extracted from AC analysis over a frequency range of 10 MHz to 3 GHz.
+  Inductance, Q factor magnitude, and impedance magnitude of a 100 nH inductor in the LQW18AN series, extracted from AC analysis over a frequency range of 10 MHz to 3 GHz.
 
-[`lqw18an_test.spice`](examples/lqw18an_test.spice)
+- [`skin_effect.spice`](examples/skin_effect.spice)
+
+  Frequency-dependent series resistance due to skin effect over a frequency range of 100 kHz to 3 GHz. At low frequencies, the series resistance is dominated by the DC resistance, while at higher frequencies, it increases approximately in proportion to the square root of frequency.
 
 ## Notes
 

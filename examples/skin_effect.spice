@@ -1,0 +1,14 @@
+Increased series resistance due to skin effect
+
+.include '../pre_osdi_inductor_rf_models.spice'
+
+N1  n01 0   0   IND1 rp=1G
+V1  n01 0       dc 0 ac 1
+
+.control
+    ac dec 1000 100K 3G
+
+    let z = -v(n01)/i(V1)
+    plot real(z) xlog ylog ylimit 0.1 100
+.endc
+.end
